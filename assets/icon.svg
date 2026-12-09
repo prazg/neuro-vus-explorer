@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NeuroVUS-Explorer icon">
+  <rect width="128" height="128" rx="26" fill="#070d18" />
+  <rect x="6" y="6" width="116" height="116" rx="22" fill="none" stroke="#1b2d48" stroke-width="2" />
+  <!-- Sagittal Brain Contour -->
+  <path d="M36 88c-13-4-20-16-18-31 2-15 14-27 31-31 16-4 34-2 46 8 12 9 18 24 14 38-3 11-12 18-23 19-6 1-11 4-14 10-4 6-12 7-18 3-5-4-9-12-18-16z" fill="#0e192d" stroke="#38bdf8" stroke-width="4.5" stroke-linejoin="round" />
+  <!-- Deep Sulci & Cerebellar / Brainstem Traces -->
+  <path d="M56 30c-4 14-2 27 5 39m-16-18c17-4 33-2 46 7m-41 16c11-3 22-2 32 3" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+  <!-- Variant & Constraint Hotspots -->
+  <circle cx="48" cy="52" r="8" fill="#38bdf8" stroke="#070d18" stroke-width="2.5" />
+  <circle cx="77" cy="46" r="7.5" fill="#10b981" stroke="#070d18" stroke-width="2.5" />
+  <circle cx="72" cy="73" r="7.5" fill="#f59e0b" stroke="#070d18" stroke-width="2.5" />
+  <circle cx="57" cy="63" r="6" fill="#f472b6" stroke="#070d18" stroke-width="2" />
+</svg>

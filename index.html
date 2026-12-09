@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#070d18" />
+  <title>NeuroVUS-Explorer — Brain Gene Expression, Developmental Trajectory &amp; Mosaic Triage</title>
+  <meta
+    name="description"
+    content="Zero-build, offline-first GitHub Pages PWA observatory uniting 13 GTEx v8 brain regions + Thalamus (HPA/BrainSpan), 9 BrainSpan developmental stages, gnomAD v4 constraint, brain eQTL/sQTL colocalization, and somatic-mosaicism triage across 14 neurogenetic genes and 18 curated variants."
+  />
+  <meta name="author" content="Dr Prajwal Ghimire" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('neurovus.v1.theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_err) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main observatory workspace</a>
+
+  <!-- Persistent Cross-Suite Top Ribbon (.prazg-suite-bar) -->
+  <nav class="prazg-suite-bar" aria-label="PrazG Open-Science Suite Navigation">
+    <div class="suite-bar-inner">
+      <a class="suite-brand" href="https://prazg.github.io/" rel="noopener noreferrer">
+        <span class="suite-brand-dot" aria-hidden="true"></span>
+        <span>prazg.github.io <span class="suite-brand-sub">&middot; Central Observatory</span></span>
+      </a>
+
+      <div class="suite-nav-links">
+        <a class="suite-nav-link" href="#omnibox-section">Omnibox &amp; Presets</a>
+        <a class="suite-nav-link" href="#anatomy-section">Brain Map (14)</a>
+        <a class="suite-nav-link" href="#trajectory-section">BrainSpan (9)</a>
+        <a class="suite-nav-link" href="#triage-section">Constraint &amp; QTL</a>
+        <a class="suite-nav-link" href="#sql-catalog-section">SQL Catalog (18)</a>
+        <a class="suite-nav-link" href="#references-section">Evidence (6 PMIDs)</a>
+      </div>
+
+      <div class="suite-bar-actions">
+        <details id="suite-apps-dropdown" class="suite-dropdown">
+          <summary class="suite-dropdown-summary">
+            <span>Suite Portals</span>
+            <span aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="suite-dropdown-panel">
+            <div class="suite-dropdown-group-label">PrazG Clinical &amp; Neurogenomics Suite</div>
+            <a class="suite-dropdown-item" href="https://prazg.github.io/" target="_blank" rel="noopener noreferrer"><span>Central Observatory</span><span aria-hidden="true">&#8599;</span></a>
+            <a class="suite-dropdown-item" href="https://prazg.github.io/cns5-audit/" target="_blank" rel="noopener noreferrer"><span>CNS5-Audit</span><span aria-hidden="true">&#8599;</span></a>
+            <a class="suite-dropdown-item" href="https://prazg.github.io/openneuroatlas/" target="_blank" rel="noopener noreferrer"><span>OpenNeuroAtlas</span><span aria-hidden="true">&#8599;</span></a>
+            <a class="suite-dropdown-item" href="https://prazg.github.io/neuroscope-rano/" target="_blank" rel="noopener noreferrer"><span>NeuroScope-RANO</span><span aria-hidden="true">&#8599;</span></a>
+            <a class="suite-dropdown-item" href="https://prazg.github.io/open-awake-map/" target="_blank" rel="noopener noreferrer"><span>OpenAwakeMap</span><span aria-hidden="true">&#8599;</span></a>
+            <a class="suite-dropdown-item" href="https://prazg.github.io/brain_trials_finder/" target="_blank" rel="noopener noreferrer"><span>Brain Trials Finder</span><span aria-hidden="true">&#8599;</span></a>
+            <a class="suite-dropdown-item" href="https://prazg.github.io/3D_Neurosurgical_Atlas/" target="_blank" rel="noopener noreferrer"><span>3D Neurosurgical Atlas</span><span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </details>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Switch color theme"
+          title="Toggle Dark / Light Theme"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <span id="theme-toggle-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mandatory Non-SaMD / Zero-PHI Compliance Bar -->
+  <div class="compliance-bar" role="region" aria-label="Research disclaimer and privacy notice">
+    <div class="compliance-bar-inner">
+      <div class="compliance-notice">
+        <span class="compliance-pill">NON-SaMD</span>
+        <p class="compliance-text">
+          <strong>For Research &amp; Educational Use Only — Not a Certified Clinical Diagnostic Device.</strong>
+          Do not enter patient-identifying data (PHI). All variant resolution, SQL querying, and report generation run
+          <strong>100% locally in your browser</strong>.
+        </p>
+      </div>
+      <div class="compliance-badges">
+        <span class="privacy-badge">100% Browser-Local &middot; Zero PHI</span>
+        <span id="sync-status-badge" class="sync-badge">Monthly ClinVar Sync &middot; 09 Dec 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Masthead -->
+    <header class="hero-masthead">
+      <div class="container">
+        <div class="hero-top-grid">
+          <div>
+            <div class="hero-overline">
+              <span class="hero-overline-line" aria-hidden="true"></span>
+              <span>Neurogenomics &amp; Brain-Mosaic Triage Observatory &middot; GRCh38</span>
+            </div>
+            <h1 class="hero-title">NeuroVUS-Explorer</h1>
+            <p class="hero-subtitle">
+              Unified interactive workspace connecting 13 GTEx v8 brain regions + Thalamus (HPA/BrainSpan),
+              9 prenatal-to-adult BrainSpan epochs, gnomAD v4 constraint, brain eQTL/sQTL colocalization,
+              and somatic-mosaicism / pseudodeficiency triage across 14 neurogenetic genes and 18 curated variants.
+            </p>
+          </div>
+          <div class="kpi-strip" aria-label="Knowledge base coverage summary">
+            <div class="kpi-tile">
+              <div class="kpi-value">14 Genes / 18 Variants</div>
+              <div class="kpi-label">FCD II mTOR, Leukodystrophies, ALS/FTD, AD &amp; DEE</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">13 GTEx + Thalamus</div>
+              <div class="kpi-label">14 Anatomical Brain Regions (RNA, HPA Protein, QTL)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">9 BrainSpan Epochs</div>
+              <div class="kpi-label">8–12 PCW through 40+ yr with Birth Landmark</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">GRCh38 Interval Map</div>
+              <div class="kpi-label">Omnibox Coordinate + In-Browser SQL Triage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Omnibox & Disease Domain Presets -->
+    <section id="omnibox-section" class="portal-section" aria-labelledby="omnibox-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="omnibox-heading" class="section-title">1. Omnibox Resolver &amp; Disease Domain Presets</h2>
+            <p class="section-desc">
+              Enter a gene symbol, rsID, HGVS expression, or any GRCh38 coordinate (including novel variants inside curated gene intervals). Press <kbd>/</kbd> to focus search.
+            </p>
+          </div>
+        </div>
+
+        <div class="omnibox-card">
+          <form id="omnibox-form" class="omnibox-form">
+            <div>
+              <label for="omnibox-input" class="field-label">
+                Omnibox Search (Gene Symbol, rsID, HGVS c./p., or GRCh38 Coordinate)
+              </label>
+              <div class="omnibox-input-row">
+                <input
+                  type="text"
+                  id="omnibox-input"
+                  class="text-input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Try MTOR, rs63750537, p.Ser2215Phe, IVS10+16C>T, rs2071421, or chr1:11150000:C>T"
+                />
+                <button type="submit" id="omnibox-submit" class="btn btn-primary">Resolve Query</button>
+                <button type="button" id="omnibox-clear" class="btn">Reset</button>
+              </div>
+            </div>
+
+            <div id="omnibox-examples" class="chip-row" aria-label="Example variant and coordinate queries">
+              <span class="chip-row-label">Quick Probes:</span>
+              <button type="button" class="chip-btn" data-probe="p.Ser2215Phe">MTOR p.Ser2215Phe</button>
+              <button type="button" class="chip-btn" data-probe="chr1:11150000:C>T">Novel chr1:11150000:C&gt;T (MTOR)</button>
+              <button type="button" class="chip-btn" data-probe="rs63750537">GFAP rs63750537</button>
+              <button type="button" class="chip-btn" data-probe="rs2071421">ARSA rs2071421 (PD Trap)</button>
+              <button type="button" class="chip-btn" data-probe="IVS10+16C>T">MAPT IVS10+16C&gt;T</button>
+              <button type="button" class="chip-btn" data-probe="PLP1">PLP1 Myelination Surge</button>
+              <button type="button" class="chip-btn" data-probe="IVS20N">SCN1A 20N Splicing</button>
+            </div>
+          </form>
+
+          <div id="domain-presets" class="domain-presets-bar" role="group" aria-label="Disease Domain Presets"></div>
+
+          <div class="selector-pair-grid">
+            <div>
+              <label for="gene-select" class="field-label">Active Neurogenetic Gene (14 Curated)</label>
+              <select id="gene-select" class="select-input"></select>
+            </div>
+            <div>
+              <label for="variant-select" class="field-label">Benchmark Variant / Locus Mode (18 Curated)</label>
+              <select id="variant-select" class="select-input"></select>
+            </div>
+          </div>
+
+          <div id="resolution-banner" class="resolution-banner" role="status" aria-live="polite"></div>
+          <div id="active-target-summary" class="active-target-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Print-Only Clinical Triage Banner -->
+    <div id="print-report-summary" class="print-report-summary container"></div>
+
+    <!-- Section 2: Interactive Anatomical Brain Map (14 Structures) -->
+    <section id="anatomy-section" class="portal-section" aria-labelledby="anatomy-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="anatomy-heading" class="section-title">2. Anatomical Human Brain Expression &amp; QTL Map</h2>
+            <p class="section-desc">
+              13 GTEx v8 brain regions plus Thalamus [HPA / BrainSpan]. Switch metrics or select any brain structure via click or keyboard.
+            </p>
+          </div>
+          <div class="metric-switcher" role="radiogroup" aria-label="Brain Map Expression Metric">
+            <button type="button" id="metric-gtex-rna" class="metric-btn is-active" data-metric="rna" aria-pressed="true">
+              GTEx Brain RNA (log2 TPM+1)
+            </button>
+            <button type="button" id="metric-hpa-protein" class="metric-btn" data-metric="protein" aria-pressed="false">
+              HPA Brain Protein (High/Med/Low)
+            </button>
+            <button type="button" id="metric-qtl-nes" class="metric-btn" data-metric="qtl" aria-pressed="false">
+              Brain eQTL / sQTL |NES|
+            </button>
+          </div>
+        </div>
+
+        <div class="anatomy-grid">
+          <div class="card">
+            <h3 class="card-title">
+              <span>Interactive Sagittal + Striatal Cutaway Atlas</span>
+              <span class="pill pill-cyan">13 GTEx v8 + Thalamus [HPA/BrainSpan]</span>
+            </h3>
+            <div id="brain-svg-container" class="svg-host"></div>
+            <div id="brain-legend" class="brain-legend"></div>
+          </div>
+
+          <div class="inspector-stack">
+            <div id="region-inspector" class="card"></div>
+            <div class="card">
+              <h3 class="card-title">
+                <span>All 14 Anatomical Regions Ranked</span>
+                <span class="pill pill-emerald">Click Row to Inspect</span>
+              </h3>
+              <div id="region-ranking-list" class="region-ranking-list"></div>
+            </div>
+            <div id="hpa-cell-panel" class="card"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: BrainSpan Prenatal-to-Adult Developmental Trajectory -->
+    <section id="trajectory-section" class="portal-section" aria-labelledby="trajectory-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="trajectory-heading" class="section-title">3. BrainSpan Prenatal-to-Adult Developmental Trajectory</h2>
+            <p class="section-desc">
+              Spans 9 developmental stages (8–12 PCW through 40+ yr) across 4 anatomical lineages with a vertical Birth landmark.
+            </p>
+          </div>
+          <span id="peak-epoch-badge" class="pill pill-amber">Peak Vulnerability Epoch</span>
+        </div>
+
+        <div class="card">
+          <p id="trajectory-clinical-note" class="section-desc" style="margin-bottom: 0.85rem;"></p>
+          <div id="trajectory-legend" class="trajectory-legend"></div>
+          <div id="trajectory-svg-container" class="svg-host"></div>
+          <div id="stage-inspector" class="stage-inspector-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: gnomAD v4 Constraint, Mosaicism Triage & Brain eQTL/sQTL Colocalization -->
+    <section id="triage-section" class="portal-section" aria-labelledby="triage-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="triage-heading" class="section-title">4. Constraint, Somatic-Mosaicism Triage &amp; Brain eQTL / sQTL</h2>
+            <p class="section-desc">
+              Integrates gnomAD v4 mutational intolerance, tissue-restricted VAF &amp; diagnostic pitfalls, and GTEx v8 brain cis-eQTL / cis-sQTL colocalization.
+            </p>
+          </div>
+        </div>
+
+        <div class="triage-grid">
+          <div class="card">
+            <h3 class="card-title">
+              <span>gnomAD v4 Constraint &amp; Mosaic / Diagnostic Pitfall Triage</span>
+              <span class="pill pill-rose">VAF &amp; Assay Caveats</span>
+            </h3>
+            <div id="constraint-triage-card"></div>
+            <div id="mosaic-alert-box" class="mosaic-alert-box" role="alert"></div>
+          </div>
+
+          <div class="inspector-stack">
+            <div id="qtl-card" class="card"></div>
+            <div id="active-variant-card" class="card"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: In-Browser SQL Variant Filter & Export Studio -->
+    <section id="sql-catalog-section" class="portal-section" aria-labelledby="sql-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="sql-heading" class="section-title">5. In-Browser SQL Variant Filter &amp; Triage Report Export</h2>
+            <p class="section-desc">
+              Query all 18 curated neurogenetic benchmark variants locally with SQL WHERE/ORDER BY expressions, inspect rows, and export TSV, JSON, or printable Markdown triage reports.
+            </p>
+          </div>
+          <span id="catalog-count-badge" class="pill pill-cyan">18 / 18 Variants</span>
+        </div>
+
+        <div class="card">
+          <form id="sql-filter-form">
+            <div class="sql-controls-grid">
+              <div>
+                <label for="sql-filter-input" class="field-label">
+                  SQL Filter Query (<code>WHERE</code> / <code>ORDER BY</code> over 18 variants)
+                </label>
+                <div class="sql-input-row">
+                  <input
+                    type="text"
+                    id="sql-filter-input"
+                    class="text-input"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="SELECT * FROM variants WHERE mosaic = true AND loeuf &lt; 0.2 ORDER BY loeuf ASC"
+                  />
+                  <button type="submit" id="sql-run-btn" class="btn btn-primary">Run SQL</button>
+                  <button type="button" id="sql-reset-btn" class="btn">Clear</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="catalog-domain-filter" class="field-label">Quick Domain Filter</label>
+                <select id="catalog-domain-filter" class="select-input"></select>
+              </div>
+
+              <div>
+                <label for="catalog-sig-filter" class="field-label">Quick Classification Filter</label>
+                <select id="catalog-sig-filter" class="select-input">
+                  <option value="all">All Classifications</option>
+                  <option value="pathogenic">Pathogenic / Likely Pathogenic</option>
+                  <option value="vus">VUS / Splicing VUS</option>
+                  <option value="benign">Benign / Pseudodeficiency Trap</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <div id="sql-presets" class="chip-row" style="margin-top: 0.75rem;" aria-label="Preset SQL filter queries">
+            <span class="chip-row-label">SQL Presets:</span>
+            <button type="button" class="chip-btn" data-sql="SELECT * FROM variants WHERE mosaic = true">mosaic = true</button>
+            <button type="button" class="chip-btn" data-sql="SELECT * FROM variants WHERE significance LIKE '%VUS%'">VUS only</button>
+            <button type="button" class="chip-btn" data-sql="SELECT * FROM variants WHERE loeuf < 0.20 ORDER BY loeuf ASC">loeuf &lt; 0.20</button>
+            <button type="button" class="chip-btn" data-sql="SELECT * FROM variants WHERE sqtl = true OR gene = 'ARSA'">sQTL or ARSA</button>
+            <button type="button" class="chip-btn" data-sql="SELECT * FROM variants WHERE stars >= 3 AND significance = 'Pathogenic'">3+ Star Pathogenic</button>
+          </div>
+
+          <div id="sql-status-banner" class="resolution-banner" style="margin-top: 0.75rem;" role="status"></div>
+
+          <div class="table-scroll-wrap">
+            <table class="variant-table" aria-label="Curated neurogenetic benchmark variants">
+              <thead>
+                <tr>
+                  <th>Gene</th>
+                  <th>HGVS Protein / Variant</th>
+                  <th>GRCh38 &amp; rsID</th>
+                  <th>Domain</th>
+                  <th>ClinVar &amp; Stars</th>
+                  <th>Mosaic / VAF</th>
+                  <th>pLI / LOEUF</th>
+                  <th>QTL Signal</th>
+                </tr>
+              </thead>
+              <tbody id="variants-table-body"></tbody>
+            </table>
+          </div>
+
+          <div id="export-toolbar" class="export-toolbar">
+            <div class="export-btn-group">
+              <button type="button" id="export-tsv-btn" class="btn">Download Filtered TSV</button>
+              <button type="button" id="export-json-btn" class="btn">Download Active JSON</button>
+              <button type="button" id="export-md-btn" class="btn">Download Markdown Report</button>
+              <button type="button" id="copy-md-btn" class="btn">Copy Markdown Report</button>
+              <button type="button" id="print-report-btn" class="btn btn-primary">Print B&amp;W Triage Report</button>
+            </div>
+            <span class="chip-row-label">Offline PWA · Cached for air-gapped workstation use</span>
+          </div>
+
+          <pre id="triage-report-preview" class="report-preview" aria-label="Markdown variant triage report preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Primary Evidence & Monthly Sync Architecture -->
+    <section id="references-section" class="portal-section" aria-labelledby="references-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="references-heading" class="section-title">6. Primary Reference Atlases &amp; Provenance</h2>
+            <p class="section-desc">
+              Anchored across 6 landmark peer-reviewed publications and refreshed monthly on the 1st of every month via NCBI ClinVar E-utilities.
+            </p>
+          </div>
+        </div>
+        <div id="references-grid" class="references-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>NeuroVUS-Explorer</strong> &middot; MIT License 2026 Dr Prajwal Ghimire
+        (<a href="https://prazg.github.io/" target="_blank" rel="noopener noreferrer">prazg.github.io</a>)
+      </div>
+      <div>
+        Zero External CDNs &middot; Zero PHI &middot; Research &amp; Educational Use Only (Non-SaMD)
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

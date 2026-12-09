@@ -1,0 +1,20 @@
+{
+  "name": "NeuroVUS-Explorer — Brain Gene Expression, Trajectory & Mosaic Triage",
+  "short_name": "NeuroVUS",
+  "description": "Zero-build, offline-first browser observatory for neurogenetic & brain-mosaic variant triage across 13 GTEx v8 brain regions, Thalamus (HPA/BrainSpan), BrainSpan developmental epochs, gnomAD v4 constraint, and brain eQTL/sQTL colocalization.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "categories": ["medical", "education", "science"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
