@@ -1,10 +1,12 @@
-const CACHE_NAME = 'neuro-vus-explorer-v1.0.0';
+const CACHE_NAME = 'neuro-vus-explorer-v1.2.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './css/styles.css',
   './manifest.webmanifest',
   './assets/icon.svg',
+  './assets/icon-192.png',
+  './assets/apple-touch-icon.png',
   './data/neuro_genes_variants.json',
   './data/exports/neuro_variants_catalog.tsv',
   './js/neuroData.js',
@@ -53,4 +55,10 @@ self.addEventListener('fetch', (event) => {
         caches.match(event.request, { ignoreSearch: true }).then((cached) => cached || caches.match('./index.html'))
       )
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
